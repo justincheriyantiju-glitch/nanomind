@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="banner.png" alt="NanoMind banner" width="100%">
+
 # 🧠 NanoMind
 
 **SMARTER. LOCALLY.**
