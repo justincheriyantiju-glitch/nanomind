@@ -1,129 +1,138 @@
-<div align="center">🧠 NanoMind
+<div align="center">
 
-SMARTER. LOCALLY.
+# 🧠 NanoMind
+
+**SMARTER. LOCALLY.**
 
 A browser-based AI assistant powered by local machine learning models and integrated public information sources.
 
 Chat • Search • Explore • Discover
 
-""Frontend" (https://img.shields.io/badge/Architecture-100%25_Frontend-8B5CF6?style=for-the-badge)" (#)
-""API Keys" (https://img.shields.io/badge/API_Keys-Not_Required-22C55E?style=for-the-badge)" (#)
-""Backend" (https://img.shields.io/badge/Backend-None-6366F1?style=for-the-badge)" (#)
+![Frontend](https://img.shields.io/badge/Architecture-100%25_Frontend-8B5CF6?style=for-the-badge)
+![API Keys](https://img.shields.io/badge/API_Keys-Not_Required-22C55E?style=for-the-badge)
+![Backend](https://img.shields.io/badge/Backend-None-6366F1?style=for-the-badge)
 
-</div>---
+</div>
 
-🌌 Overview
+---
 
-NanoMind is a browser-based AI assistant designed to bring local machine learning and external information retrieval together in one unified experience.
+## 🌌 Overview
 
-Powered by Transformers.js and ONNX models, NanoMind performs AI inference directly within the browser while integrating public information sources to extend its capabilities.
+NanoMind is a browser-based AI assistant that brings local machine learning and external information retrieval together in one experience.
+
+Powered by Transformers.js and ONNX models, NanoMind runs AI inference directly in the browser and pulls in public information sources to extend what it can answer.
 
 The goal is simple:
 
-Make AI accessible, independent, and locally powered.
+> Make AI accessible, independent, and locally powered.
 
-No hosted AI backend. No API keys. No mandatory cloud inference.
-
----
-
-✨ Features
-
-🧠 Local AI Intelligence
-
-- Browser-based machine learning inference.
-- Transformers.js integration.
-- ONNX model support.
-- Automatic model selection.
-- Local conversation management.
-
-🌐 Information Retrieval
-
-NanoMind integrates multiple public information sources:
-
-Service| Purpose
-DuckDuckGo| Web search
-FreeSerp| Search retrieval
-Wikipedia| Knowledge retrieval
-GDELT| Global news
-Open-Meteo| Weather information
-CoinGecko| Cryptocurrency information
-Frankfurter| Currency exchange
-RDAP| Domain registration information
-Google DNS| DNS information
-IPWho.is| IP information
-Wayback Machine| Internet archive
-NVD| CVE information
-GitHub| Repository information
-
-⚡ Privacy & Architecture
-
-- Frontend-only architecture.
-- No dedicated backend infrastructure.
-- No API keys required.
-- Local model inference.
-- Browser-based storage for supported data.
+No hosted AI backend. No API keys. No cloud inference.
 
 ---
 
-🏗️ Architecture
+## ✨ Features
 
-NanoMind follows a frontend-centric architecture.
+### 🧠 Local AI
 
-Processing flow:
+- Browser-based inference with Transformers.js and ONNX models
+- Automatic model selection based on your device, with manual override in Settings
+- Saved chats, search, and settings, all stored on your device
+- Liquid-glass black interface
 
-User Input → Local AI Model → Tool Selection → Information Retrieval → AI Processing → Response
+### 🌐 Information Retrieval
 
-Local machine learning handles AI inference, while integrated public services provide additional information when needed.
+Turn on the globe button and NanoMind fetches live information before answering:
+
+| Service | Purpose |
+| --- | --- |
+| FreeSerp | Keyless web search |
+| DuckDuckGo | Web search |
+| Wikipedia | Background knowledge |
+| GDELT | Global news |
+| Open-Meteo | Weather |
+| CoinGecko | Cryptocurrency prices |
+| Frankfurter | Currency exchange rates |
+
+### 🔎 Public-Record Lookups (OSINT)
+
+| Service | Purpose |
+| --- | --- |
+| RDAP | Domain registration |
+| Google DNS | DNS records |
+| ipwho.is | IP address information |
+| Wayback Machine | Internet Archive snapshots |
+| NVD | CVE vulnerability records |
+| GitHub | Public repository information |
+
+These cover public infrastructure only. NanoMind does not search for people.
 
 ---
 
-🛠️ Technology Stack
+## 🏗️ Architecture
 
-- JavaScript
-- HTML
-- CSS
+NanoMind is a single static page with no server of its own.
+
+```text
+Your message
+   → Router (decides whether live info is needed)
+   → Public sources (search, weather, records, ...)
+   → Local model (reads the results and writes the answer)
+   → Reply with source links
+```
+
+The router uses simple rules, not the AI model. The local model does the reading and writing.
+
+---
+
+## 🛠️ Technology Stack
+
+- JavaScript, HTML, CSS (one file, no build step)
 - Transformers.js
-- ONNX Runtime
+- ONNX Runtime (WebGPU, with WebAssembly fallback)
 - Public information APIs
 
 ---
 
-🚀 Getting Started
+## 🚀 Getting Started
 
 1. Clone this repository.
-2. Open the project directory.
-3. Serve the application using a local development server.
-4. Open the application in your browser.
-5. Select an available model and start exploring.
+2. Open the project folder.
+3. Serve it with a local web server, for example:
 
-Model availability and performance depend on browser compatibility and device hardware.
+   ```bash
+   python3 -m http.server 8000
+   ```
 
----
+4. Open `http://localhost:8000` in your browser.
+5. Wait for the first-time model download, then start chatting.
 
-🔒 Privacy
+Opening `index.html` directly from your files will not work. Browsers block AI modules on `file://`, so use a local server or host it on GitHub Pages (Settings → Pages → deploy from `main`).
 
-NanoMind is designed around browser-side processing.
-
-- AI inference runs locally.
-- No dedicated AI backend is required.
-- No API keys are required.
-- External information retrieval uses public services.
-
-Note: Using external information sources still involves network requests to those services. Their respective privacy policies and data-handling practices apply.
+The first visit downloads a model (roughly 100 MB to 800 MB depending on your device) and caches it for later visits. Model availability and speed depend on your browser and hardware. WebGPU in a recent Chrome or Edge works best.
 
 ---
 
-🎯 Vision
+## 🔒 Privacy
 
-NanoMind aims to explore a different approach to AI assistants: combining locally executed machine learning with accessible external information sources.
+- AI inference runs locally in your browser.
+- Chats and settings are stored only on your device.
+- No dedicated AI backend and no API keys.
 
-The project focuses on independence, accessibility, performance, and simplicity.
+When the globe button is on, your question is sent to the public services listed above. Some web search requests go through a free public proxy because browsers block direct access. Each service's own privacy policy applies. Turn the globe off to keep everything on your device.
 
 ---
 
-<div align="center">🧠 NanoMind
+## 🎯 Vision
 
-SMARTER. LOCALLY.
+NanoMind explores a different kind of AI assistant: locally executed machine learning combined with accessible public information, with a focus on independence, accessibility, performance, and simplicity.
+
+---
+
+<div align="center">
+
+### 🧠 NanoMind
+
+**SMARTER. LOCALLY.**
 
 Chat • Search • Explore • Discover
 
